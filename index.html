@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for Mom — Happy Mother's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep:    #0a0e1a;
+            --bg-card:    #12192e;
+            --gold-bright:#e8c97a;
+            --gold-mid:   #c9a84c;
+            --gold-dim:   #8a6f30;
+            --gold-glow:  rgba(232,201,122,0.18);
+            --teal:       #5ecfcf;
+            --teal-dim:   #2a8080;
+            --white-soft: #e8e4d8;
+            --white-dim:  #b0aaa0;
+            --rose:       #d4697a;
+            --rose-glow:  rgba(212,105,122,0.22);
+            --border:     rgba(232,201,122,0.28);
+            --border-bright: rgba(232,201,122,0.55);
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%,   rgba(94,207,207,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 100%, rgba(212,105,122,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 60%,  rgba(232,201,122,0.05) 0%, transparent 45%),
+                linear-gradient(175deg, #0a0e1a 0%, #0c1220 50%, #0a0e1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px 80px;
+            font-family: 'IM Fell English', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* ── Starfield ── */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.08; transform: scale(1); }
+            50%       { opacity: 0.65; transform: scale(1.5); }
+        }
+
+        /* ── Page wrapper ── */
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* ── Page title ── */
+        .page-title {
+            text-align: center;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: riseIn 1s ease 0.1s forwards;
+        }
+        .page-title h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+        .title-rule {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 9px;
+        }
+        .title-rule::before,
+        .title-rule::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim));
+        }
+        .title-rule::after {
+            background: linear-gradient(90deg, var(--gold-dim), transparent);
+        }
+        .title-rule span { color: var(--gold-bright); font-size: 13px; }
+
+        /* ── Main card ── */
+        .card {
+            background:
+                linear-gradient(160deg, rgba(255,255,255,0.025) 0%, transparent 40%),
+                var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(0,0,0,0.6),
+                0 28px 80px rgba(0,0,0,0.75),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        /* gold/teal accent bars */
+        .bar-top, .bar-bottom {
+            height: 3px;
+            background: linear-gradient(90deg,
+                transparent 0%, var(--teal-dim) 15%,
+                var(--gold-bright) 50%,
+                var(--teal-dim) 85%, transparent 100%);
+            box-shadow: 0 0 14px var(--gold-glow), 0 0 28px var(--gold-glow);
+        }
+
+        /* ── SVG corner ornaments ── */
+        .corner {
+            position: absolute;
+            width: 56px; height: 56px;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .corner.tl { top: 8px; left: 8px; }
+        .corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .corner.br { bottom: 8px; right: 8px; transform: scale(-1,-1); }
+
+        /* ── Card body ── */
+        .card-body {
+            padding: 52px 62px 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── Wax seal ── */
+        .seal-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 34px;
+            opacity: 0;
+            animation: riseIn 1s ease 0.3s forwards;
+        }
+        .seal {
+            width: 78px; height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #e8869a 0%, #c0394f 45%, #7a1c2e 100%);
+            box-shadow:
+                0 0 0 2px var(--gold-dim),
+                0 0 0 4px rgba(232,201,122,0.12),
+                0 0 32px rgba(212,105,122,0.55),
+                0 8px 24px rgba(0,0,0,0.5),
+                inset 0 2px 4px rgba(255,255,255,0.16),
+                inset 0 -3px 8px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .seal::before {
+            content: '';
+            position: absolute;
+            inset: -9px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,201,122,0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        .seal::after {
+            content: '';
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,201,122,0.07);
+            animation: pulse 3s ease-in-out 0.9s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50%       { opacity: 0.15; transform: scale(1.06); }
+        }
+        .seal span {
+            font-size: 30px;
+            color: rgba(255,220,200,0.92);
+            filter: drop-shadow(0 0 6px rgba(255,160,160,0.7));
+            z-index: 1;
+            position: relative;
+        }
+
+        /* ── Date ── */
+        .date-stamp {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            text-align: center;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: riseIn 0.9s ease 0.45s forwards;
+        }
+
+        /* ── Gem divider ── */
+        .gem-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 26px;
+            opacity: 0;
+            animation: riseIn 0.9s ease 0.55s forwards;
+        }
+        .gem-divider::before,
+        .gem-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+        }
+        .gem {
+            width: 8px; height: 8px;
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+        .gem.teal { background: var(--teal); box-shadow: 0 0 8px var(--teal), 0 0 16px rgba(94,207,207,0.3); }
+        .gem.gold { background: var(--gold-bright); box-shadow: 0 0 8px var(--gold-mid); width: 10px; height: 10px; }
+
+        /* ── Salutation ── */
+        .salutation {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--gold-bright);
+            text-shadow: 0 0 20px var(--gold-glow), 0 0 45px var(--gold-glow);
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: riseIn 0.9s ease 0.65s forwards;
+        }
+
+        /* ── Body text ── */
+        .letter-body {
+            color: var(--white-soft);
+            font-size: 15.5px;
+            line-height: 2.0;
+            opacity: 0;
+            animation: riseIn 0.9s ease 0.8s forwards;
+        }
+        .letter-body p { margin-bottom: 18px; }
+        .letter-body p:first-child::first-letter {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 48px;
+            float: left;
+            line-height: 0.82;
+            margin-right: 7px;
+            margin-top: 5px;
+            color: var(--gold-bright);
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+        .heart { color: var(--rose); text-shadow: 0 0 8px var(--rose-glow); }
+
+        /* ── Mid divider ── */
+        .mid-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0;
+            opacity: 0;
+            animation: riseIn 0.9s ease 1.05s forwards;
+        }
+        .mid-divider::before,
+        .mid-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+        }
+        .mid-gems { display: flex; gap: 8px; align-items: center; }
+
+        /* ── Closing ── */
+        .closing {
+            text-align: right;
+            opacity: 0;
+            animation: riseIn 0.9s ease 1.15s forwards;
+        }
+        .closing-text {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            margin-bottom: 10px;
+        }
+        .sig-rule {
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-mid));
+            margin: 0 0 6px auto;
+        }
+        .signature {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+            text-shadow: 0 0 14px var(--gold-glow), 0 0 30px var(--gold-glow);
+            display: inline-block;
+        }
+
+        /* ── P.S. ── */
+        .postscript {
+            margin-top: 28px;
+            padding: 15px 20px;
+            border-left: 2px solid var(--teal-dim);
+            background: rgba(94,207,207,0.04);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--white-dim);
+            line-height: 1.75;
+            opacity: 0;
+            animation: riseIn 0.9s ease 1.35s forwards;
+        }
+        .postscript strong {
+            font-style: normal;
+            color: var(--teal);
+            letter-spacing: 1px;
+        }
+
+        /* ── Footer ── */
+        .page-footer {
+            text-align: center;
+            margin-top: 22px;
+            opacity: 0;
+            animation: riseIn 1s ease 1.6s forwards;
+        }
+        .page-footer p {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        /* ── Animation ── */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 580px) {
+            .card-body { padding: 40px 28px 36px; }
+            .letter-body { font-size: 14.5px; }
+            .salutation { font-size: 18px; }
+            .signature { font-size: 20px; }
+            .corner { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="page-wrap">
+
+    <div class="page-title">
+        <h1>A Letter for Mom</h1>
+        <div class="title-rule"><span>✦</span></div>
+    </div>
+
+    <div class="card">
+        <div class="bar-top"></div>
+
+        <!-- Corner ornaments -->
+        <svg class="corner tl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 L4 24 M4 4 L24 4" stroke="#c9a84c" stroke-width="1.2" opacity="0.75"/>
+            <path d="M4 4 L4 34 M4 4 L34 4" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="4" cy="4" r="2.8" fill="#c9a84c" opacity="0.85"/>
+            <circle cx="24" cy="4" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <circle cx="4" cy="24" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <path d="M12 12 L20 12 L12 20 Z" fill="none" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+        </svg>
+        <svg class="corner tr" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 L4 24 M4 4 L24 4" stroke="#c9a84c" stroke-width="1.2" opacity="0.75"/>
+            <path d="M4 4 L4 34 M4 4 L34 4" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="4" cy="4" r="2.8" fill="#c9a84c" opacity="0.85"/>
+            <circle cx="24" cy="4" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <circle cx="4" cy="24" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <path d="M12 12 L20 12 L12 20 Z" fill="none" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+        </svg>
+        <svg class="corner bl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 L4 24 M4 4 L24 4" stroke="#c9a84c" stroke-width="1.2" opacity="0.75"/>
+            <path d="M4 4 L4 34 M4 4 L34 4" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="4" cy="4" r="2.8" fill="#c9a84c" opacity="0.85"/>
+            <circle cx="24" cy="4" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <circle cx="4" cy="24" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <path d="M12 12 L20 12 L12 20 Z" fill="none" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+        </svg>
+        <svg class="corner br" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 L4 24 M4 4 L24 4" stroke="#c9a84c" stroke-width="1.2" opacity="0.75"/>
+            <path d="M4 4 L4 34 M4 4 L34 4" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="4" cy="4" r="2.8" fill="#c9a84c" opacity="0.85"/>
+            <circle cx="24" cy="4" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <circle cx="4" cy="24" r="1.4" fill="#5ecfcf" opacity="0.65"/>
+            <path d="M12 12 L20 12 L12 20 Z" fill="none" stroke="#c9a84c" stroke-width="0.7" opacity="0.4"/>
+        </svg>
+
+        <div class="card-body">
+
+            <div class="seal-wrap">
+                <div class="seal"><span>♥</span></div>
+            </div>
+
+            <div class="date-stamp">May 10, 2026</div>
+
+            <div class="gem-divider">
+                <div class="gem teal"></div>
+                <div class="gem gold"></div>
+                <div class="gem teal"></div>
+            </div>
+
+            <div class="salutation">Dear Mom,</div>
+
+            <div class="letter-body">
+                <p>
+                    I wanted to take a moment to tell you how truly grateful I am for everything you have
+                    done for us. You gave up so much of yourself, sacrificed your own dreams and comfort,
+                    just to make sure we had everything we needed. You worked tirelessly, day and night,
+                    never once complaining, always putting our needs before your own. That kind of love
+                    is rare, and I hope you know how much it means to me.
+                </p>
+                <p>
+                    You gave it all to provide for us, and that is what matters most. Not the material things, but the
+                    warmth of your presence, the strength in your guidance, and the unconditional love you showered upon
+                    us every single day. You built a home filled with laughter, patience, and kindness, and for that,
+                    I will forever be thankful.
+                </p>
+                <p>
+                    You are the best mother a son and a daughter could ever ask for. There are not enough words in
+                    the world to describe how lucky we feel to have you. On this Mother's Day, I just want you to know
+                    that all your sacrifices did not go unnoticed. They shaped us into who we are today, and we carry
+                    your love with us wherever we go.
+                </p>
+                <p>
+                    Thank you for being our rock, our safe place, and our biggest cheerleader. We love you more than
+                    words can say <span class="heart">❤</span>
+                </p>
+            </div>
+
+            <div class="mid-divider">
+                <div class="mid-gems">
+                    <div class="gem gold" style="width:6px;height:6px;"></div>
+                    <div class="gem teal" style="width:6px;height:6px;"></div>
+                    <div class="gem gold" style="width:6px;height:6px;"></div>
+                </div>
+            </div>
+
+            <div class="closing">
+                <div class="closing-text">With all my love</div>
+                <div class="sig-rule"></div>
+                <div class="signature">lhandy</div>
+            </div>
+
+            <div class="postscript">
+                <strong>P.S.</strong>&ensp;Happy Mother's Day. You deserve the world and more.
+            </div>
+
+        </div>
+        <div class="bar-bottom"></div>
+    </div>
+
+    <div class="page-footer">
+        <p>✦&ensp;Happy Mother's Day&ensp;✦</p>
+    </div>
+
+</div>
+
+<script>
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 90; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.4 + 0.5;
+        s.style.cssText = `
+            width:${size}px; height:${size}px;
+            top:${Math.random()*100}%; left:${Math.random()*100}%;
+            --dur:${(Math.random()*4+2).toFixed(1)}s;
+            --delay:${(Math.random()*5).toFixed(1)}s;
+            opacity:0.08;
+        `;
+        container.appendChild(s);
+    }
+</script>
+</body>
+</html>
